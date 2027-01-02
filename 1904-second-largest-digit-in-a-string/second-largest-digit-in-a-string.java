@@ -3,22 +3,22 @@ import java.util.Set;
 
 class Solution {
     public int secondHighest(String s) {
-        Set<Integer> digits = new HashSet<>();
+        Set<Integer> d = new HashSet<>();
         for (char c : s.toCharArray()) {
             if (Character.isDigit(c)) {
-                digits.add(c - '0');
+                d.add(c - '0');
             }
         }
         int max = -1;
-        int secondMax = -1;
-        for (int num : digits) {
+        int smax = -1;
+        for (int num : d) {
             if (num > max) {
-                secondMax = max;
+                smax = max;
                 max = num;
-            } else if (num > secondMax && num < max) {
-                secondMax = num;
+            } else if (num > smax && num < max) {
+                smax = num;
             }
         }
-        return secondMax;
+    return smax;
     }
 }
